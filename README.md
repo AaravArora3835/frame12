@@ -24,7 +24,7 @@ Tested on my own devices, on my own network, three runs:
 | Targeted attack | 3,035 | 3,017 | 0 | under 1 second |
 | Broadcast attack | 4,044 | 4,026 | 0 | under 1 second |
 
-Raw logs are in the repo if you want to check the numbers yourself.
+Raw logs are in the repo if you want to check the numbers yourself. MAC addresses in the logs are masked to the vendor prefix (the first three bytes), so the devices stay distinguishable without being identifiable.
 
 The weirder result: some of my test devices resisted the attack entirely, which is Protected Management Frames (part of WPA3) doing its job. But it wasn't consistent. The exact same phone was vulnerable on one connection and protected on the next connection to the same network. My best guess is that my router has PMF set to optional instead of required, so it gets renegotiated every time a device connects instead of being guaranteed session to session. I haven't confirmed this by checking the RSN capability bits in Wireshark yet, so take it as a hypothesis, not a proven result. It's the next thing I want to check.
 
