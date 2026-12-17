@@ -16,7 +16,7 @@ Deauth attacks kick devices off Wi-Fi silently. No password needed, no warning, 
 
 ## Results
 
-Tested on my own devices, on my own network, three runs:
+Tested on my own devices, on my own network completely safe and secure, with three runs:
 
 | Test | Deauth frames sent | Frames flagged as attack | False positives | Time to first alert |
 |---|---|---|---|---|
