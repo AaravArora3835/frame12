@@ -10,19 +10,25 @@ Deauth attacks kick devices off Wi-Fi silently. No password needed, no warning, 
 
 - Sniffs 802.11 management frames with Scapy, in monitor mode
 - Tracks deauth frame count per source MAC over a rolling 10 second window
-- Alerts when a source sends more than 10 deauth frames in that window. I picked 10 because my baseline testing on normal network traffic never produced more than 0 deauth frames in any 10 second window, so anything above that is already well outside normal
+- Alerts when a source sends 10 or more deauth frames in that window. I picked 10 because my baseline run on normal traffic didn't pick up any deauth frames at all, so 10 from one device in 10 seconds is well outside normal
 - Logs every event to CSV
 - Shows all of it through a live terminal dashboard built with `rich`: a status panel that flips green to red, a live table of current rates per device, and a rolling alert log
 
 ## Results
 
-Tested on my own devices, on my own network completely safe and secure, with three runs:
+I did three runs, all on my own devices and my own network. In both attacks the alert came in under 0.1 seconds, counted from the first deauth frame the adapter picked up.
 
-| Test | Deauth frames sent | Frames flagged as attack | False positives | Time to first alert |
+| Run | Log | Deauth frames captured | Frames flagged | Time to first alert |
 |---|---|---|---|---|
-| Baseline, no attack | 0 | 0 | 0 | n/a |
-| Targeted attack | 3,035 | 3,017 | 0 | under 1 second |
-| Broadcast attack | 4,044 | 4,026 | 0 | under 1 second |
+| Baseline, no attack | `baseline.csv` | 0 | 0 | n/a |
+| Targeted attack | `medium_rate.csv` | 3,035 | 3,017 | 0.07 seconds |
+| Broadcast attack | `broadcast.csv` | 4,044 | 4,026 | 0.01 seconds |
+
+"Captured" means frames my adapter heard. I didn't log how many the attack sent, so these numbers aren't a detection rate.
+
+Each attack run has 18 frames that weren't flagged. In the targeted run, that's the first 9 frames from each of the two source addresses, since the alert starts at the 10th. In the broadcast run, 9 are from the attack for the same reason, and the other 9 are from four other addresses that sent 1 to 4 frames each. None of those four set off an alert.
+
+The baseline run had no deauth frames in it, so it doesn't say much about false alarms. A longer capture on a busy network would.
 
 Raw logs are in the repo if you want to check the numbers yourself. MAC addresses in the logs are masked to the vendor prefix (the first three bytes), so the devices stay distinguishable without being identifiable.
 
@@ -63,6 +69,8 @@ Both scripts have the interface name set near the top as `INTERFACE = "wlan0mon"
 
 ## What it doesn't do yet
 
-It detects and alerts. It doesn't block the attack or notify you anywhere outside the dashboard itself. Pushing an alert to a phone is the obvious next step, and eventually prompting a user to turn on required PMF if the tool sees their router isn't enforcing it.
+It can't tell you who the attacker is. Deauth attacks fake the source address, so the MAC in the alert is the one being impersonated. It also counts per address, so someone who kept switching fake addresses could stay under 10 on each one.
+
+It doesn't block the attack or notify you anywhere outside the dashboard itself. Pushing an alert to a phone is the obvious next step, and eventually prompting a user to turn on required PMF if the tool sees their router isn't enforcing it.
 
 This started because my grandma's tablet kept dropping off her Wi-Fi and she figured it was broken. It probably was, but a deauth attack would have looked exactly the same from where she sat, and she'd have had no way to tell.
