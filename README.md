@@ -2,6 +2,10 @@
 
 A real-time Wi-Fi deauthentication attack detector. Runs on a laptop with a wireless adapter in monitor mode, watches for deauth frames (802.11 management frame subtype 12, which is where the name comes from), and alerts the second it sees an attack happening.
 
+![Frame 12 dashboard going from green to red during a replayed deauth attack](frame12-demo.gif)
+
+*Replay of my logged targeted attack through the dashboard.*
+
 ## Why
 
 Deauth attacks kick devices off Wi-Fi silently. No password needed, no warning, nothing that looks different from a normal dropped connection. Most people who get hit by one just assume their router glitched, because there's no way to tell the difference. The attack is invisible by design, and this tool makes it visible.
