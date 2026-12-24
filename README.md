@@ -2,9 +2,9 @@
 
 A real-time Wi-Fi deauthentication attack detector. Runs on a laptop with a wireless adapter in monitor mode, watches for deauth frames (802.11 management frame subtype 12, which is where the name comes from), and alerts the second it sees an attack happening.
 
-![Frame 12 dashboard going from green to red during a replayed deauth attack](frame12-demo.gif)
+![Frame 12 dashboard turning red during a replayed deauth attack, then back to green after it stops](frame12-demo.gif)
 
-*Replay of my logged targeted attack through the dashboard.*
+*Replay of my logged targeted attack through the dashboard, at 4x speed.*
 
 ## Why
 
@@ -16,7 +16,7 @@ Deauth attacks kick devices off Wi-Fi silently. No password needed, no warning, 
 - Tracks deauth frame count per source MAC over a rolling 10 second window
 - Alerts when a source sends 10 or more deauth frames in that window. I picked 10 because my baseline run on normal traffic didn't pick up any deauth frames at all, so 10 from one device in 10 seconds is well outside normal
 - Logs every event to CSV
-- Shows all of it through a live terminal dashboard built with `rich`: a status panel that flips green to red, a live table of current rates per device, and a rolling alert log
+- Shows all of it through a live terminal dashboard built with `rich`: a status panel that turns red during an attack and goes back to green about 10 seconds after it stops, a live table of current rates per device, and a rolling alert log
 
 ## Results
 
