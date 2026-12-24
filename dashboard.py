@@ -34,13 +34,7 @@ def make_layout():
 def render(layout):
     global alert_active
 
-    if alert_active:
-        status_text = "⚠  ALERT — DEAUTH ATTACK DETECTED\nSuspicious disconnect activity on your network. Avoid logging into sensitive accounts right now."
-    else:
-        status_text = "✓  MONITORING — NO ANOMALY"
-    status_style = "bold white on red" if alert_active else "bold white on green"
-    layout["status"].update(Panel(status_text, style=status_style))
-
+    alert_active = False
     table = Table(title="Deauth Frame Rate by Source (last 10s)")
     table.add_column("Source MAC", style="cyan")
     table.add_column("Frames in Window", justify="right")
@@ -53,6 +47,15 @@ def render(layout):
         if count > 0:
             status = "[bold red]ALERT[/bold red]" if count >= THRESHOLD else "[green]normal[/green]"
             table.add_row(source, str(count), status)
+        if count >= THRESHOLD:
+            alert_active = True
+
+    if alert_active:
+        status_text = "⚠  ALERT — DEAUTH ATTACK DETECTED\nSuspicious disconnect activity on your network. Avoid logging into sensitive accounts right now."
+    else:
+        status_text = "✓  MONITORING — NO ANOMALY"
+    status_style = "bold white on red" if alert_active else "bold white on green"
+    layout["status"].update(Panel(status_text, style=status_style))
 
     layout["table"].update(table)
 
